@@ -33,11 +33,11 @@
     "url": "https://github.com/belambert/opencode-livetrace/issues"
   },
   "devDependencies": {
-    "@opentui/core": "^0.8.3",
-    "@opentui/solid": "^0.8.3",
+    "@opentui/core": "^0.9.9",
+    "@opentui/solid": "^0.9.9",
     "@types/bun": "^1.4.4",
     "prettier": "^3.9.10",
-    "solid-js": "^1.9.18",
+    "solid-js": "^2.0.4",
     "typescript": "^7.0.2"
   }
 }
