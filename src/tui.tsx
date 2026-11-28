@@ -1,6 +1,6 @@
 /** @jsxImportSource @opentui/solid */
 import type { RGBA } from "@opentui/core"
-import { createEffect, on, Show } from "solid-js"
+import { createEffect, Show } from "solid-js"
 
 import { type Client, type Counts, trackCounts } from "./counts.ts"
 import { fmt, GLYPH, trackPhases } from "./phase.ts"
@@ -31,10 +31,10 @@ export default {
     // reactive counts for a slot's session, loading them on first display
     const watch = (input: Input) => {
       createEffect(
-        on(
-          () => input.sessionID,
-          (id) => id && void counts.load(id),
-        ),
+        () => input.sessionID,
+        (id) => {
+          if (id) void counts.load(id)
+        },
       )
       return () => counts.get(input.sessionID)
     }
